@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <!-- ALTERADO: Nome do aplicativo -->
+  <title>EDY NOTAS · Bloco de Notas Premium</title>
+  <!-- Fontes modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET & BASE (Glassmorphism / Premium) ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Tema escuro premium (verde + azul) como padrão */
+      --bg-gradient: linear-gradient(145deg, #0a1f1a 0%, #0d1b2a 100%);
+      --surface-glass: rgba(20, 35, 40, 0.75);
+      --surface-solid: #1a2a2fdd;
+      --border-light: 1px solid rgba(100, 210, 180, 0.15);
+      --shadow-sm: 0 12px 28px -8px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 255, 200, 0.05);
+      --shadow-focus: 0 20px 35px -8px rgba(0, 30, 30, 0.6);
+      --text-primary: #e0f0e8;
+      --text-secondary: #9ab8b0;
+      --accent-primary: #00d4a8;
+      --accent-glow: rgba(0, 212, 168, 0.25);
+      --editor-bg: rgba(15, 30, 30, 0.6);
+      --toolbar-bg: rgba(20, 40, 40, 0.5);
+      --success: #00b894;
+      --card-radius: 28px;
+      --transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1);
+      --neon-glow: 0 0 15px rgba(0, 212, 168, 0.3);
+    }
+
+    /* Temas avançados (mantidos intactos) */
+    body.theme-default {
+      --bg-gradient: linear-gradient(145deg, #f9f7fe 0%, #f0ecfc 100%);
+      --surface-glass: rgba(255, 255, 255, 0.68);
+      --surface-solid: #ffffffdd;
+      --border-light: 1px solid rgba(255, 255, 255, 0.6);
+      --shadow-sm: 0 12px 28px -8px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+      --shadow-focus: 0 20px 35px -8px rgba(0, 0, 0, 0.12);
+      --text-primary: #1b1b2c;
+      --text-secondary: #4a4a68;
+      --accent-primary: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, 0.25);
+      --editor-bg: rgba(255, 255, 255, 0.7);
+      --toolbar-bg: rgba(255, 255, 255, 0.5);
+      --neon-glow: 0 0 15px rgba(108, 92, 231, 0.2);
+    }
+    
+    body.theme-azul {
+      --bg-gradient: linear-gradient(145deg, #e3f0ff 0%, #c5d9ff 100%);
+      --surface-glass: rgba(255, 255, 255, 0.55);
+      --surface-solid: #ffffffd4;
+      --accent-primary: #2d6ef0;
+      --accent-glow: rgba(45, 110, 240, 0.25);
+      --text-primary: #0a1e3c;
+      --text-secondary: #1f3a6b;
+      --editor-bg: rgba(255, 255, 255, 0.7);
+      --toolbar-bg: rgba(255, 255, 255, 0.5);
+      --neon-glow: 0 0 15px rgba(45, 110, 240, 0.2);
+    }
+    
+    body.theme-verde {
+      --bg-gradient: linear-gradient(145deg, #e6f9ed 0%, #c8f0d6 100%);
+      --surface-glass: rgba(255, 255, 255, 0.6);
+      --accent-primary: #00a86b;
+      --accent-glow: rgba(0, 168, 107, 0.25);
+      --text-primary: #0a3020;
+      --text-secondary: #1f6742;
+      --editor-bg: rgba(255, 255, 255, 0.7);
+      --toolbar-bg: rgba(255, 255, 255, 0.5);
+      --neon-glow: 0 0 15px rgba(0, 168, 107, 0.2);
+    }
+    
+    body.theme-roxo {
+      --bg-gradient: linear-gradient(145deg, #f2e6ff 0%, #e0ccff 100%);
+      --surface-glass: rgba(255, 255, 255, 0.6);
+      --accent-primary: #9b59b6;
+      --accent-glow: rgba(155, 89, 182, 0.3);
+      --text-primary: #1e1033;
+      --text-secondary: #3c2a5c;
+      --editor-bg: rgba(255, 255, 255, 0.7);
+      --toolbar-bg: rgba(255, 255, 255, 0.5);
+      --neon-glow: 0 0 15px rgba(155, 89, 182, 0.2);
+    }
+
+    body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      backdrop-filter: blur(2px);
+      transition: background 0.3s ease;
+    }
+
+    /* Simulação de tela mobile (APK) */
+    #app-mockup {
+      max-width: 420px;
+      width: 100%;
+      height: 780px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 42px;
+      box-shadow: var(--shadow-sm), inset 0 0 0 1px rgba(255,255,255,0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: var(--border-light);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    /* TELA DE VISUALIZAÇÃO */
+    #note-view-screen {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px);
+      z-index: 500;
+      display: none;
+      flex-direction: column;
+      border-radius: 42px;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    
+    #note-view-screen.active {
+      display: flex;
+    }
+    
+    .view-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .back-btn {
+      background: var(--surface-glass);
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .back-btn:hover {
+      background: var(--accent-primary);
+      color: white;
+      transform: scale(0.96);
+    }
+    
+    .view-title {
+      font-size: 24px;
+      font-weight: 700;
+      flex: 1;
+      color: var(--text-primary);
+      text-shadow: var(--neon-glow);
+    }
+    
+    .view-content {
+      background: var(--editor-bg);
+      border-radius: 24px;
+      padding: 24px;
+      min-height: 300px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.2);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    
+    .view-content img {
+      max-width: 100%;
+    }
+    
+    .view-meta {
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* SPLASH SCREEN MELHORADO - Animação profissional estilo app */
+    #splash-screen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0a1f1a 0%, #0d2a2a 50%, #0a1f2a 100%);
+      backdrop-filter: blur(30px);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 42px;
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                  transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                  filter 0.8s ease;
+      pointer-events: none;
+      transform: scale(1);
+      filter: blur(0);
+    }
+    
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.05);
+      filter: blur(8px);
+      transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                  transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                  filter 0.8s ease,
+                  visibility 0s 0.8s;
+    }
+    
+    .splash-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: splashEntrance 0.6s ease-out;
+    }
+    
+    @keyframes splashEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .splash-icon {
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 30px rgba(0, 212, 168, 0.6));
+      animation: floatSplash 2.5s infinite ease-in-out;
+      width: 90px;
+      height: 90px;
+      color: #00d4a8;
+    }
+    
+    @keyframes floatSplash {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-12px) scale(1.02); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    
+    .splash-title {
+      font-weight: 800;
+      font-size: 42px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #00d4a8 0%, #4a9eff 50%, #00d4a8 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 8px;
+      text-shadow: 0 0 40px rgba(0, 212, 168, 0.5);
+      animation: gradientShift 3s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .splash-subtitle {
+      font-weight: 400;
+      font-size: 16px;
+      color: rgba(224, 240, 232, 0.8);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+    
+    .splash-brand {
+      margin-top: 40px;
+      font-size: 12px;
+      color: rgba(154, 184, 176, 0.6);
+      font-weight: 300;
+    }
+
+    /* Layout interno */
+    .app-header {
+      padding: 20px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .app-header h1 {
+      font-weight: 650;
+      font-size: 26px;
+      letter-spacing: -0.3px;
+      background: linear-gradient(145deg, var(--text-primary), var(--accent-primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: var(--neon-glow);
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    
+    .icon-btn {
+      background: var(--surface-glass);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+    
+    .icon-btn:hover { 
+      background: var(--accent-primary); 
+      color: white; 
+      transform: scale(0.96); 
+      box-shadow: var(--neon-glow);
+    }
+
+    /* Pesquisa */
+    .search-section {
+      padding: 0 20px 16px;
+    }
+    
+    .search-wrapper {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 4px 4px 4px 20px;
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+    }
+    
+    .search-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 14px 0;
+      font-size: 16px;
+      outline: none;
+      color: var(--text-primary);
+    }
+    
+    .search-wrapper input::placeholder { 
+      color: var(--text-secondary); 
+      opacity: 0.6; 
+    }
+    
+    .search-wrapper button {
+      background: var(--accent-primary);
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 40px;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--neon-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Categorias/tags rápido */
+    .categories-row {
+      padding: 4px 20px 8px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    
+    .cat-chip {
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .cat-chip.active { 
+      background: var(--accent-primary); 
+      color: white; 
+      box-shadow: var(--neon-glow);
+    }
+
+    /* Lista de notas */
+    .notes-list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 12px;
+    }
+    
+    .note-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .note-card:hover {
+      box-shadow: var(--neon-glow);
+      border-color: var(--accent-primary);
+    }
+    
+    .note-card.pinned { 
+      border-left: 6px solid var(--accent-primary); 
+    }
+    
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    
+    .note-title { 
+      font-weight: 700; 
+      color: var(--text-primary);
+    }
+    
+    .note-preview { 
+      font-size: 14px; 
+      opacity: 0.8; 
+      color: var(--text-secondary);
+    }
+    
+    .note-actions { 
+      display: flex; 
+      gap: 6px; 
+    }
+    
+    .note-actions button {
+      background: transparent; 
+      border: none; 
+      font-size: 18px; 
+      cursor: pointer; 
+      padding: 4px;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .note-actions button svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+    
+    .note-actions button:hover {
+      color: var(--accent-primary);
+      transform: scale(1.1);
+    }
+
+    /* Editor rico */
+    .editor-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(24px);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 16px 20px;
+      border-radius: 36px 36px 0 0;
+    }
+    
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    
+    .tool-btn {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 18px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    
+    /* NOVO: Estilo para botões ativos (toggle) */
+    .tool-btn.active {
+      background: var(--accent-primary);
+      color: white;
+      box-shadow: var(--neon-glow);
+      border-color: var(--accent-primary);
+    }
+    
+    .tool-btn:hover {
+      background: var(--accent-primary);
+      color: white;
+      box-shadow: var(--neon-glow);
+    }
+    
+    select.tool-btn { 
+      width: auto; 
+      padding: 0 12px; 
+    }
+    
+    select.tool-btn.active {
+      background: var(--accent-primary);
+      color: white;
+    }
+    
+    #editorContent {
+      min-height: 140px;
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--editor-bg);
+      border-radius: 22px;
+      padding: 18px;
+      font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      outline: none;
+      box-shadow: inset 0 6px 12px rgba(0,0,0,0.2);
+      color: var(--text-primary);
+    }
+    
+    .editor-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+    }
+    
+    .primary-btn {
+      background: var(--accent-primary);
+      border: none;
+      padding: 14px 26px;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      box-shadow: var(--neon-glow);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px var(--accent-primary);
+    }
+    
+    .primary-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: white;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Modal tema */
+    .theme-modal {
+      position: absolute; 
+      bottom: 100px; 
+      left: 20px; 
+      right: 20px;
+      background: var(--surface-solid);
+      backdrop-filter: blur(30px);
+      padding: 24px;
+      border-radius: 36px;
+      box-shadow: var(--shadow-focus);
+      z-index: 300;
+      display: none;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .theme-option { 
+      display: flex; 
+      gap: 16px; 
+      margin-top: 16px; 
+    }
+    
+    .color-dot { 
+      width: 48px; 
+      height: 48px; 
+      border-radius: 30px; 
+      cursor: pointer; 
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+    
+    .color-dot:hover {
+      transform: scale(1.1);
+      border-color: var(--accent-primary);
+      box-shadow: var(--neon-glow);
+    }
+
+    /* SVG icons inline styles */
+    .icon-svg {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="">
+<div id="app-mockup">
+  <!-- SPLASH SCREEN MELHORADO - Animação profissional -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00d4a8" stroke-width="1.5">
+          <path d="M4 4h16v16H4z" stroke="currentColor" fill="none"/>
+          <path d="M8 8h8M8 12h6M8 16h4" stroke="currentColor" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <!-- ALTERADO: Nome do aplicativo -->
+      <div class="splash-title">EDY NOTAS</div>
+      <div class="splash-subtitle">Premium</div>
+      <div class="splash-brand">by Edy • Flow</div>
+    </div>
+  </div>
+
+  <!-- TELA DE VISUALIZAÇÃO -->
+  <div id="note-view-screen">
+    <div class="view-header">
+      <button class="back-btn" id="backFromViewBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <div class="view-title" id="viewNoteTitle">Título da nota</div>
+    </div>
+    <div class="view-content" id="viewNoteContent">
+      Conteúdo da nota aparecerá aqui...
+    </div>
+    <div class="view-meta" id="viewNoteMeta">
+      <span id="viewNoteCategory">Categoria</span>
+      <span id="viewNoteDate">Data</span>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="app-header">
+    <!-- ALTERADO: Nome do aplicativo no header -->
+    <h1>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 8px;">
+        <path d="M4 4h16v16H4z"/>
+        <path d="M8 8h8M8 12h6M8 16h4" stroke-linecap="round"/>
+      </svg>
+      EDY NOTAS
+    </h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggleBtn" title="Personalizar tema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2v20M2 12h20"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="backupBtn" title="Backup/Exportar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="lockSimulateBtn" title="Bloqueio (simulado)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal de temas -->
+  <div class="theme-modal" id="themeModal">
+    <div style="display: flex; justify-content: space-between;">
+      <span style="font-weight:700;">🎭 Temas</span>
+      <button id="closeThemeModal" style="background:none;border:none;font-size:24px;color:var(--text-primary);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="theme-option">
+      <div class="color-dot" style="background: #f9f7fe; border:2px solid #ccc;" data-theme="default"></div>
+      <div class="color-dot" style="background: #2d6ef0;" data-theme="azul"></div>
+      <div class="color-dot" style="background: #00a86b;" data-theme="verde"></div>
+      <div class="color-dot" style="background: #9b59b6;" data-theme="roxo"></div>
+      <input type="color" id="customColorPicker" style="width:48px;height:48px;border-radius:30px;" title="Cor personalizada">
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--text-secondary);">Toque na cor → tema personalizado</p>
+  </div>
+
+  <div class="search-section">
+    <div class="search-wrapper">
+      <input type="text" id="searchInput" placeholder="Pesquisar notas...">
+      <button id="clearSearchBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="categories-row" id="categoriesContainer">
+    <span class="cat-chip active" data-cat="todas">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: inline; margin-right: 4px;">
+        <path d="M20 7h-4.18A3 3 0 0 0 16 5.18V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+      </svg>
+      Todas
+    </span>
+    <span class="cat-chip" data-cat="pessoal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: inline; margin-right: 4px;">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      Pessoal
+    </span>
+    <span class="cat-chip" data-cat="trabalho">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: inline; margin-right: 4px;">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+      </svg>
+      Trabalho
+    </span>
+    <span class="cat-chip" data-cat="ideias">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: inline; margin-right: 4px;">
+        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+      </svg>
+      Ideias
+    </span>
+    <span class="cat-chip" id="addCategoryBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: inline; margin-right: 4px;">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 8v8M8 12h8"/>
+      </svg>
+      Nova
+    </span>
+  </div>
+
+  <div class="notes-list-container" id="notesListContainer">
+    <!-- As notas serão inseridas via JS -->
+  </div>
+
+  <!-- Editor rico avançado -->
+  <div class="editor-panel">
+    <div class="toolbar" id="richToolbar">
+      <!-- MODIFICADO: Botões com toggle visual -->
+      <button class="tool-btn format-btn" data-command="bold"><b>N</b></button>
+      <button class="tool-btn format-btn" data-command="italic"><i>I</i></button>
+      <button class="tool-btn format-btn" data-command="underline"><u>S</u></button>
+      <select class="tool-btn" id="fontSizeSelect">
+        <option value="3">P</option><option value="4">M</option><option value="5">G</option><option value="6">GG</option>
+      </select>
+      <select class="tool-btn" id="fontFamilySelect">
+        <option value="Inter">Inter</option><option value="Georgia">Georgia</option><option value="monospace">Mono</option>
+      </select>
+      <input type="color" id="textColorPicker" class="tool-btn" style="padding:2px;" value="#e0f0e8">
+      <input type="color" id="bgColorPicker" class="tool-btn" style="padding:2px;" value="#2a4a3a" title="Marca-texto">
+      <button class="tool-btn align-btn" data-command="justifyLeft">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 6h18M3 12h14M3 18h18"/>
+        </svg>
+      </button>
+      <button class="tool-btn align-btn" data-command="justifyCenter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M5 6h14M8 12h8M6 18h12"/>
+        </svg>
+      </button>
+      <button class="tool-btn list-btn" data-command="insertUnorderedList">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="4" cy="6" r="1.5"/>
+          <circle cx="4" cy="12" r="1.5"/>
+          <circle cx="4" cy="18" r="1.5"/>
+          <path d="M8 6h12M8 12h12M8 18h12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="editorContent" contenteditable="true" data-placeholder="Escreva sua nota premium..."></div>
+    <div class="editor-footer">
+      <div style="display:flex; gap:8px;">
+        <select id="noteCategorySelect" style="border-radius:40px;padding:8px;background:var(--surface-glass);color:var(--text-primary);border:1px solid rgba(255,255,255,0.1);">
+          <option>pessoal</option><option>trabalho</option><option>ideias</option>
+        </select>
+        <input type="text" id="noteTitleInput" placeholder="Título" style="background:var(--surface-glass);border:none;border-radius:40px;padding:0 16px;color:var(--text-primary);border:1px solid rgba(255,255,255,0.1);">
+      </div>
+      <button class="primary-btn" id="saveNoteBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <path d="M17 21v-6H7v6M7 3v5h8"/>
+        </svg>
+        Salvar
+      </button>
+      <button class="icon-btn" id="newNoteBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+    /* ---------- APLICATIVO COMPLETO - MELHORIAS CIRÚRGICAS ---------- */
+    // ----- Estado Global -----
+    let notes = [];
+    let currentNoteId = null;
+    let activeCategory = 'todas';
+    let searchTerm = '';
+    let soundEnabled = true;
+    
+    // Elementos
+    const splash = document.getElementById('splash-screen');
+    const notesContainer = document.getElementById('notesListContainer');
+    const editorDiv = document.getElementById('editorContent');
+    const titleInput = document.getElementById('noteTitleInput');
+    const categorySelect = document.getElementById('noteCategorySelect');
+    const searchInput = document.getElementById('searchInput');
+    const themeModal = document.getElementById('themeModal');
+    const body = document.body;
+    
+    // Elementos para visualização
+    const viewScreen = document.getElementById('note-view-screen');
+    const viewTitle = document.getElementById('viewNoteTitle');
+    const viewContent = document.getElementById('viewNoteContent');
+    const viewCategory = document.getElementById('viewNoteCategory');
+    const viewDate = document.getElementById('viewNoteDate');
+    const backBtn = document.getElementById('backFromViewBtn');
+
+    // ----- Inicialização (SPLASH MELHORADO - 2 segundos) -----
+    window.addEventListener('load', () => {
+      setTimeout(() => splash.classList.add('hidden'), 2000);
+      loadNotes();
+      renderNotes();
+      setupThemeSystem();
+      initRichEditor();
+      setupFormattingSync(); // NOVO: Sincronização inteligente dos botões
+    });
+
+    // ----- Carregar/Salvar -----
+    function loadNotes() {
+      const stored = localStorage.getItem('notaflow_notes');
+      if(stored) {
+        try { notes = JSON.parse(stored); } catch(e){ notes = generateSampleNotes(); }
+      } else {
+        notes = generateSampleNotes();
+      }
+      if(notes.length===0) notes = generateSampleNotes();
+    }
+    
+    function saveNotesToStorage() {
+      localStorage.setItem('notaflow_notes', JSON.stringify(notes));
+    }
+    
+    function generateSampleNotes() {
+      return [
+        { id: 'n1', title: 'Bem-vindo ao EDY NOTAS', content: '<b>Design premium</b> com formatação inteligente e visualização dedicada.', category: 'pessoal', pinned: true, colorTag: '#00d4a8', updated: Date.now() - 3600000 },
+        { id: 'n2', title: 'Reunião amanhã', content: 'Preparar slides e <u>rich text</u> para apresentação', category: 'trabalho', pinned: false, updated: Date.now() - 86400000 },
+        { id: 'n3', title: 'Ideias verdes', content: 'App com glassmorphism e tema escuro premium 🌿', category: 'ideias', pinned: false, updated: Date.now() - 172800000 }
+      ];
+    }
+
+    // ----- Renderização da lista -----
+    function renderNotes() {
+      let filtered = notes.filter(n => {
+        const matchCat = activeCategory === 'todas' || n.category === activeCategory;
+        const matchSearch = searchTerm === '' || n.title.toLowerCase().includes(searchTerm.toLowerCase()) || stripHtml(n.content).toLowerCase().includes(searchTerm.toLowerCase());
+        return matchCat && matchSearch;
+      });
+      
+      filtered.sort((a,b) => (b.pinned - a.pinned) || (b.updated - a.updated));
+      
+      if(filtered.length === 0) {
+        notesContainer.innerHTML = `<div style="padding:40px;text-align:center;opacity:0.7;color:var(--text-secondary);">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="margin-bottom:16px;opacity:0.5;">
+            <path d="M4 4h16v16H4z"/>
+            <path d="M8 8h8M8 12h6M8 16h4"/>
+          </svg>
+          <br>Nenhuma nota
+        </div>`;
+        return;
+      }
+      
+      notesContainer.innerHTML = filtered.map(note => {
+        const preview = stripHtml(note.content).substring(0, 70) + (note.content.length>70?'…':'');
+        return `
+          <div class="note-card ${note.pinned?'pinned':''}" data-id="${note.id}" style="border-left-color: ${note.colorTag || 'var(--accent-primary)'}">
+            <div class="note-header">
+              <span class="note-title">${escapeHtml(note.title) || 'Sem título'}</span>
+              <div class="note-actions">
+                <button class="pin-btn" data-id="${note.id}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M12 2v20M5 8h14"/>
+                  </svg>
+                </button>
+                <button class="delete-btn" data-id="${note.id}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="note-preview">${escapeHtml(preview)}</div>
+            <div style="font-size:12px; margin-top:8px; opacity:0.6; color:var(--text-secondary);">${note.category} · ${new Date(note.updated).toLocaleDateString()}</div>
+          </div>
+        `;
+      }).join('');
+      attachNoteEvents();
+    }
+
+    function stripHtml(html){ let tmp = document.createElement("DIV"); tmp.innerHTML = html; return tmp.textContent||tmp.innerText||""; }
+    function escapeHtml(text) { return String(text).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+    function attachNoteEvents() {
+      document.querySelectorAll('.note-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if(e.target.closest('button') || e.target.closest('svg')) return;
+          const id = card.dataset.id;
+          openNoteView(id);
+        });
+        
+        card.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', card.dataset.id); });
+      });
+      
+      document.querySelectorAll('.pin-btn').forEach(b => b.addEventListener('click', e => { 
+        e.stopPropagation(); 
+        togglePin(b.dataset.id); 
+      }));
+      
+      document.querySelectorAll('.delete-btn').forEach(b => b.addEventListener('click', e => { 
+        e.stopPropagation(); 
+        deleteNote(b.dataset.id); 
+      }));
+    }
+
+    // Abrir visualização da nota
+    function openNoteView(id) {
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+      
+      viewTitle.textContent = note.title || 'Sem título';
+      viewContent.innerHTML = note.content;
+      viewCategory.textContent = note.category;
+      viewDate.textContent = new Date(note.updated).toLocaleString();
+      viewScreen.classList.add('active');
+      
+      backBtn.onclick = () => {
+        viewScreen.classList.remove('active');
+      };
+    }
+
+    function togglePin(id) {
+      const note = notes.find(n=>n.id===id); 
+      if(note) { 
+        note.pinned = !note.pinned; 
+        note.updated = Date.now(); 
+        saveNotesToStorage(); 
+        renderNotes(); 
+      }
+    }
+    
+    function deleteNote(id) {
+      notes = notes.filter(n=>n.id!==id); 
+      if(currentNoteId===id) clearEditor(); 
+      saveNotesToStorage(); 
+      renderNotes(); 
+    }
+    
+    function editNote(id) {
+      const note = notes.find(n=>n.id===id); 
+      if(!note) return;
+      currentNoteId = id;
+      titleInput.value = note.title || '';
+      categorySelect.value = note.category;
+      editorDiv.innerHTML = note.content;
+      updateFormattingButtons(); // NOVO: Atualizar botões após carregar nota
+    }
+    
+    function clearEditor() { 
+      currentNoteId = null; 
+      titleInput.value = ''; 
+      editorDiv.innerHTML = ''; 
+      updateFormattingButtons(); // NOVO: Limpar estado dos botões
+    }
+
+    // ----- Salvar nota -----
+    function saveCurrentNote() {
+      const title = titleInput.value.trim() || 'Nota sem título';
+      const content = editorDiv.innerHTML;
+      const category = categorySelect.value;
+      const now = Date.now();
+      let savedId;
+      
+      if(currentNoteId) {
+        const idx = notes.findIndex(n=>n.id===currentNoteId);
+        if(idx!==-1) { 
+          notes[idx] = {...notes[idx], title, content, category, updated: now}; 
+          savedId = currentNoteId;
+        }
+      } else {
+        const newNote = { 
+          id: 'note_'+now+'_'+Math.random().toString(36), 
+          title, content, category, 
+          pinned: false, 
+          colorTag: getComputedStyle(document.body).getPropertyValue('--accent-primary').trim(), 
+          updated: now 
+        };
+        notes.push(newNote);
+        savedId = newNote.id;
+        currentNoteId = newNote.id;
+      }
+      
+      saveNotesToStorage(); 
+      renderNotes();
+      
+      if (savedId) {
+        openNoteView(savedId);
+      }
+      
+      clearEditor();
+    }
+
+    // ----- Sistema de temas -----
+    function setupThemeSystem() {
+      const toggle = document.getElementById('themeToggleBtn');
+      const closeModal = document.getElementById('closeThemeModal');
+      toggle.addEventListener('click', ()=> themeModal.style.display = 'block');
+      closeModal.addEventListener('click', ()=> themeModal.style.display = 'none');
+      document.querySelectorAll('[data-theme]').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          const theme = e.target.dataset.theme;
+          body.className = theme === 'default' ? 'theme-default' : `theme-${theme}`;
+          themeModal.style.display = 'none';
+        });
+      });
+      document.getElementById('customColorPicker').addEventListener('input', (e) => {
+        document.documentElement.style.setProperty('--accent-primary', e.target.value);
+        document.documentElement.style.setProperty('--accent-glow', e.target.value+'40');
+      });
+    }
+
+    // ----- NOVO: Sistema de sincronização inteligente dos botões de formatação -----
+    function setupFormattingSync() {
+      const formatButtons = document.querySelectorAll('.format-btn');
+      
+      // Função para atualizar estado visual dos botões
+      function updateFormattingButtons() {
+        formatButtons.forEach(btn => {
+          const command = btn.dataset.command;
+          try {
+            const isActive = document.queryCommandState(command);
+            if (isActive) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          } catch (e) {
+            // Comando não suportado
+          }
+        });
+        
+        // Atualizar também alinhamento
+        document.querySelectorAll('.align-btn').forEach(btn => {
+          const command = btn.dataset.command;
+          try {
+            const isActive = document.queryCommandState(command);
+            if (isActive) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          } catch (e) {}
+        });
+        
+        // Atualizar lista
+        document.querySelectorAll('.list-btn').forEach(btn => {
+          const command = btn.dataset.command;
+          try {
+            const isActive = document.queryCommandState(command);
+            if (isActive) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          } catch (e) {}
+        });
+      }
+      
+      // Eventos para sincronizar
+      editorDiv.addEventListener('keyup', updateFormattingButtons);
+      editorDiv.addEventListener('mouseup', updateFormattingButtons);
+      editorDiv.addEventListener('focus', updateFormattingButtons);
+      editorDiv.addEventListener('blur', updateFormattingButtons);
+      document.addEventListener('selectionchange', () => {
+        if (document.activeElement === editorDiv) {
+          updateFormattingButtons();
+        }
+      });
+      
+      // Toggle manual ao clicar nos botões
+      formatButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const command = btn.dataset.command;
+          document.execCommand(command, false, null);
+          editorDiv.focus();
+          updateFormattingButtons(); // Atualizar imediatamente
+        });
+      });
+      
+      // Para botões de alinhamento e lista
+      document.querySelectorAll('.align-btn, .list-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const command = btn.dataset.command;
+          if(command === 'justifyLeft') document.execCommand('justifyLeft');
+          else if(command === 'justifyCenter') document.execCommand('justifyCenter');
+          else if(command === 'insertUnorderedList') document.execCommand('insertUnorderedList');
+          editorDiv.focus();
+          updateFormattingButtons();
+        });
+      });
+      
+      // Inicializar estado
+      updateFormattingButtons();
+      
+      // Expor função global para uso em editNote
+      window.updateFormattingButtons = updateFormattingButtons;
+    }
+
+    function updateFormattingButtons() {
+      if (window.updateFormattingButtons) {
+        window.updateFormattingButtons();
+      }
+    }
+
+    // ----- Editor Rich Text (mantido com integração) -----
+    function initRichEditor() {
+      document.getElementById('fontSizeSelect').addEventListener('change', e => {
+        document.execCommand('fontSize', false, e.target.value);
+        editorDiv.focus();
+      });
+      
+      document.getElementById('fontFamilySelect').addEventListener('change', e => {
+        document.execCommand('fontName', false, e.target.value);
+        editorDiv.focus();
+      });
+      
+      document.getElementById('textColorPicker').addEventListener('input', e => {
+        document.execCommand('foreColor', false, e.target.value);
+        editorDiv.focus();
+      });
+      
+      document.getElementById('bgColorPicker').addEventListener('input', e => {
+        document.execCommand('backColor', false, e.target.value);
+        editorDiv.focus();
+      });
+    }
+
+    // ----- Eventos globais -----
+    document.getElementById('saveNoteBtn').addEventListener('click', saveCurrentNote);
+    document.getElementById('newNoteBtn').addEventListener('click', ()=>{ 
+      clearEditor(); 
+      currentNoteId = null; 
+    });
+    
+    document.getElementById('clearSearchBtn').addEventListener('click', ()=>{ 
+      searchInput.value = ''; 
+      searchTerm = ''; 
+      renderNotes(); 
+    });
+    
+    searchInput.addEventListener('input', (e) => { 
+      searchTerm = e.target.value; 
+      renderNotes(); 
+    });
+    
+    // Categorias
+    document.querySelectorAll('.cat-chip[data-cat]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.cat-chip').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderNotes();
+      });
+    });
+    
+    document.getElementById('addCategoryBtn').addEventListener('click', ()=>{
+      const newCat = prompt('Nome da nova categoria:');
+      if(newCat) { 
+        const chip = document.createElement('span'); 
+        chip.className='cat-chip'; 
+        chip.dataset.cat = newCat.toLowerCase(); 
+        chip.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: inline; margin-right: 4px;"><path d="M20 7h-4.18A3 3 0 0 0 16 5.18V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>${newCat}`; 
+        chip.addEventListener('click',()=>{ 
+          activeCategory = newCat.toLowerCase(); 
+          renderNotes(); 
+        }); 
+        document.getElementById('categoriesContainer').insertBefore(chip, document.getElementById('addCategoryBtn')); 
+      }
+    });
+
+    // Backup/Exportação
+    document.getElementById('backupBtn').addEventListener('click', ()=>{
+      const dataStr = JSON.stringify(notes, null, 2);
+      const blob = new Blob([dataStr], {type:'application/json'});
+      const a = document.createElement('a'); 
+      a.href = URL.createObjectURL(blob); 
+      a.download = `edy_notas_backup_${Date.now()}.json`; 
+      a.click();
+    });
+    
+    // Simular bloqueio
+    document.getElementById('lockSimulateBtn').addEventListener('click', ()=> alert('🔒 Bloqueio simulado: App protegido (modo offline)'));
+    
+    // Drag and drop
+    notesContainer.addEventListener('dragover', e => e.preventDefault());
+    notesContainer.addEventListener('drop', e => { 
+      e.preventDefault(); 
+    });
+
+    console.log('✅ EDY NOTAS — Melhorias aplicadas: Toggle real, sincronização inteligente e splash profissional');
+  })();
+</script>
+</body>
+</html>
